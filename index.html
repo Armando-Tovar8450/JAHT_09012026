@@ -71,7 +71,29 @@
   <div class="absolute"></div>
 </div>
 <script>
+    const botonMultiplicar = document.querySelector('.btn-green');
 
+    botonMultiplicar.addEventListener('click', function(){
+        const n1 = document.getElementById('num1');
+        const n2 = document.getElementById('num2');
+        const campoResultado = document.getElementById('resultado');
+        const campoFecha = document.getElementById('fecha');
+
+        const valor1 = parseFloat(n1.value);
+        const valor2 = parseFloat(n2.valor);
+
+        if (!isNaN(valor1) && !isNaN(valor2)) {
+            const operacion = valor1 * valor2;
+
+            campoResultado.value = operacion;
+
+            const ahora = new Date();
+            const opciones = { year: 'numeric', month: '2-digit', day: '2-digit'}
+            campoFecha.value = ahora.toLocaleString('es-ES', opciones);
+        } else {
+            alert("Por favor, ingresa ambos números para realizar el cálculo")
+        }
+    });
 </script>
     <footer><p>&copy; Derechos reservados a José Armando</p></footer>
 </body>
