@@ -86,6 +86,23 @@
             alert("Por favor, ingresa ambos números para realizar el cálculo")
         }
     });
+
+    
+    const btnRegistrar = document.querySelector('.btn-red');
+
+    btnRegistrar.addEventListener('click', () => {
+
+        const nombre = document.getElementById('nombre').value;
+        const apellido = document.getElementById('apellido').value;
+        const inputCompleto = document.getElementById('nombreCompleto');
+
+
+        if (nombre.trim() !== "" && apellido.trim() !== "") {
+            inputCompleto.value = `${nombre} ${apellido}`;
+        } else {
+            alert("Por favor, completa nombre y apellido.");
+        }
+    });
 </script>
 
     <footer><p>&copy; Derechos reservados a José Armando</p></footer>
